@@ -1933,7 +1933,7 @@ function DownTime(){
 (function () {
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyXvd68Yv1Z7N-qOSwBILFbuOyj2Gdczt9HKjBThrUl7c0_ifXjRV0diRk06I87xsEgBw/exec';
 
-  const studentName = localStorage.getItem('studentName') || 'Не вказано';
+   const studentName = localStorage.getItem('studentName') || 'Не вказано';
   const studentClass = localStorage.getItem('studentClass') || 'Не вказано';
 
   const answersLog = {};
@@ -2006,7 +2006,6 @@ function DownTime(){
     if (inputEl) {
       currentAnswer = normalizeApostrophes(inputEl.value.trim());
     } else if (answersLog[qNum] && answersLog[qNum].answer !== '(не введено)') {
-      // Якщо поле вже замінено на <span> після перевірки, не затираємо попередній запис
       currentAnswer = answersLog[qNum].answer;
     } else if (spanAnsEl) {
       currentAnswer = spanAnsEl.innerText.trim();
@@ -2014,13 +2013,28 @@ function DownTime(){
 
     const studentAnswer = currentAnswer || '(не введено)';
     const prevHint = answersLog[qNum] ? answersLog[qNum].hint : false;
+    const coreHintPenalty = (typeof State !== 'undefined' && State[qNum] && State[qNum][4] > 0);
 
     answersLog[qNum] = {
       question: qText,
       answer: studentAnswer,
-      hint: Boolean(usedHint || prevHint)
+      hint: Boolean(usedHint || prevHint || coreHintPenalty)
     };
   }
+
+  // Надійне перехоплення кліків по кнопках "Підказка" та "Показати відповідь"
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('button, input[type="button"]');
+    if (!btn) return;
+    const onclickAttr = btn.getAttribute('onclick') || '';
+    const match = onclickAttr.match(/(?:ShowAnswers|ShowHint)\s*\(\s*(\d+)\s*\)/);
+    if (match) {
+      const qNum = Number(match[1]);
+      if (!isNaN(qNum)) {
+        saveQuestionData(qNum, true);
+      }
+    }
+  }, true);
 
   // 5. Відправка результатів у Google Таблицю
   function sendToGoogleSheet() {
@@ -2048,7 +2062,9 @@ function DownTime(){
       const item = answersLog[qNum] || { question: '', answer: '(не введено)', hint: false };
       let statusMark = '❌';
 
-      if (item.hint) {
+      const usedHint = item.hint || (typeof State !== 'undefined' && State[qNum] && State[qNum][4] > 0);
+
+      if (usedHint) {
         statusMark = '👁️ (підказка)';
       } else if (typeof State !== 'undefined' && State[qNum] && State[qNum][0] > 0) {
         totalPoints += State[qNum][0];
@@ -2083,7 +2099,6 @@ function DownTime(){
       el.addEventListener('drop', e => e.preventDefault());
     });
 
-    // Збереження при перемиканні питань стрілками (беремо реальний ID з QArray)
     if (typeof window.ChangeQ === 'function') {
       const origChangeQ = window.ChangeQ;
       window.ChangeQ = function () {
@@ -2097,7 +2112,6 @@ function DownTime(){
       };
     }
 
-    // Перехоплення перевірки відповіді
     if (typeof window.CheckShortAnswer === 'function') {
       const origCheckShortAnswer = window.CheckShortAnswer;
       window.CheckShortAnswer = function (QNum) {
@@ -2110,7 +2124,6 @@ function DownTime(){
       };
     }
 
-    // Перехоплення кнопки "Показати відповідь" (правильна назва: ShowAnswers)
     if (typeof window.ShowAnswers === 'function') {
       const origShowAnswers = window.ShowAnswers;
       window.ShowAnswers = function (QNum) {
@@ -2119,7 +2132,6 @@ function DownTime(){
       };
     }
 
-    // Перехоплення кнопки "Підказка" (ShowHint)
     if (typeof window.ShowHint === 'function') {
       const origShowHint = window.ShowHint;
       window.ShowHint = function (QNum) {
@@ -2128,7 +2140,6 @@ function DownTime(){
       };
     }
 
-    // Відправка в Google Таблицю в момент остаточного завершення тесту (всі 10 питань або вийшов час)
     if (typeof window.CheckFinished === 'function') {
       const origCheckFinished = window.CheckFinished;
       window.CheckFinished = function () {
