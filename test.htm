@@ -372,14 +372,6 @@ a:visited {
 
 
 <script>
-
-//<![CDATA[
-
-
-//MDH_SCORM modification to support SCORM 1.2 functionality on LMS
-/* JavaScript to find the SCORM API if it is available */
-/* Based on a model at <http://www.claroline.net/doc/en/index.php/How_do_I_create_SCORM_content%3F> */
-
 var API = null; /* SCORM API */
 
 /* look up through the frameset hierarchy for the SCORM API */
@@ -479,9 +471,6 @@ function MillisecondsToTime(Seconds){
 	return H + ':' + M + ':' + S;
 }
 
-
-
-
 //CODE FOR HANDLING NAV BUTTONS AND FUNCTION BUTTONS
 
 function FocusAButton(){
@@ -497,9 +486,6 @@ function FocusAButton(){
 		}
 	}
 }
-
-
-
 
 //CODE FOR HANDLING DISPLAY OF POPUP FEEDBACK BOX
 
@@ -554,15 +540,12 @@ function ShowElements(Show, TagName, ContainerToReverse){
 	}
 }
 
-
-
 function HideFeedback(){
 	document.getElementById('FeedbackDiv').style.display = 'none';
 	ShowElements(true, 'input');
 	ShowElements(true, 'select');
 	ShowElements(true, 'object');
 }
-
 
 //GENERAL UTILITY FUNCTIONS AND VARIABLES
 
@@ -680,9 +663,6 @@ function WriteToInstructions(Feedback) {
 
 }
 
-
-
-
 function EscapeDoubleQuotes(InString){
 	return InString.replace(/"/g, '&quot;')
 }
@@ -776,11 +756,6 @@ function ClearTextBoxes(){
 	}
 }
 
-
-
-
-
-
 //JQUIZ-SPECIFIC SCORM-RELATED JAVASCRIPT CODE
 
 function SetScormScore(){
@@ -817,7 +792,6 @@ function SetScormScore(){
 		API.LMSCommit('');
 	}
 }
-
 
 //JQUIZ CORE JAVASCRIPT CODE
 
@@ -1279,7 +1253,6 @@ I[35][3][0] = new Array("Have you seen this film already?", '', 1, 100, 1);
 I[35][3][1] = new Array("Have you already seen this film?", '', 1, 100, 1);
 I[35][3][2] = new Array("Have you seen this film yet?", '', 1, 100, 1);
 
-
 function StartUp(){
 
 //If there's only one question, no need for question navigation controls
@@ -1290,24 +1263,12 @@ function StartUp(){
 //Stash the instructions so they can be redisplayed
 	strInstructions = document.getElementById('InstructionsDiv').innerHTML;
 	
-
 	ScormStartUp();
-
-	
-
-	
-
-	
 	CompleteEmptyFeedback();
-
 	SetUpQuestions();
 	ClearTextBoxes();
 	CreateStatusArray();
-	
-
-	setTimeout('StartTimer()', 50);
-
-	
+		setTimeout('StartTimer()', 50);
 //Check search string for q parameter
 	if (document.location.search.length > 0){
 		if (ShuffleQs == false){
@@ -1320,7 +1281,6 @@ function StartUp(){
 //Undocumented function added 10/12/2004
 	ShowSpecialReadingForQuestion();
 }
-
 function ShowHideQuestions(){
 	document.getElementById('ShowMethodButton').style.display = 'none';
 	if (ShowingAllQuestions == false){
@@ -1345,7 +1305,6 @@ function ShowHideQuestions(){
 	}
 	document.getElementById('ShowMethodButton').style.display = 'inline';
 }
-
 function CreateStatusArray(){
 	var QNum, ANum;
 //For each item in the item array
@@ -1368,16 +1327,10 @@ function CreateStatusArray(){
 		}
 	}
 }
-
-
-
-
-
 function CalculateOverallScore(){
 	var TotalWeighting = 0;
 	var TotalScore = 0;
-	
-	for (var QNum=0; QNum<State.length; QNum++){
+		for (var QNum=0; QNum<State.length; QNum++){
 		if (State[QNum] != null){
 			if (State[QNum][0] > -1){
 				TotalWeighting += I[QNum][0];
@@ -1394,7 +1347,6 @@ function CalculateOverallScore(){
 		Score = 100; 
 	}
 }
-
 //New for 6.2.2.0
 function CheckQuestionsCompleted(){
 	if (ShowCompletedSoFar == false){return '';}
@@ -1414,7 +1366,6 @@ function CheckQuestionsCompleted(){
 		return CompletedSoFar + ' ' + QsCompleted + '/' + QArray.length + '.';
 	}
 }
-
 function CheckFinished(){
 	var FB = '';
 	var AllDone = true;
@@ -1426,8 +1377,7 @@ function CheckFinished(){
 		}
 	}
 	if (AllDone == true){
-	
-//Report final score and submit if necessary
+	//Report final score and submit if necessary
 		CalculateOverallScore();
 		FB = YourScoreIs + ' ' + Score + '%.';
 		if (ShowCorrectFirstTime == true){
@@ -1444,29 +1394,18 @@ function CheckFinished(){
 		
 //New for 6.2.2.0
 		FB += '<br />' + ExerciseCompleted;
-		
-		WriteToInstructions(FB);
-		
-		Finished == true;
-
+				WriteToInstructions(FB);
+				Finished == true;
 		window.clearInterval(Interval);
-
-
-
 		if (TimeOver == true){
 			SetScormTimedOut();
 		}
 		else{
 			SetScormComplete();
 		}
-
-
 		TimeOver = true;
 		Locked = true;
-		
-
-
-		Finished = true;
+				Finished = true;
 		Detail = '<?xml version="1.0"?><hpnetresult><fields>';
 		for (QNum=0; QNum<State.length; QNum++){
 			if (State[QNum] != null){
@@ -1477,21 +1416,15 @@ function CheckFinished(){
 		}
 		Detail += '</fields></hpnetresult>';
 	}
-
 	else{
 		SetScormIncomplete();
 	}
-
 }
-
-
 function TimesUp(){
 	document.getElementById('Timer').innerHTML = '&#x0423;&#x0440;&#x043E;&#x043A; &#x0437;&#x0430;&#x043A;&#x0456;&#x043D;&#x0447;&#x0435;&#x043D;&#x043E;:)!';
-
 	TimeOver = true;
 	Finished = true;
 	ShowMessage('&#x0423;&#x0440;&#x043E;&#x043A; &#x0437;&#x0430;&#x043A;&#x0456;&#x043D;&#x0447;&#x0435;&#x043D;&#x043E;:)!');
-	
 //Set all remaining scores to 0
 	for (var QNum=0; QNum<State.length; QNum++){
 		if (State[QNum] != null){
@@ -1502,12 +1435,7 @@ function TimesUp(){
 	}
 	CheckFinished();
 }
-
-
-
-
 //CORE CODE FOR CHECKING SHORT ANSWER GUESSES AGAINST ANSWER ARRAYS
-
 var CaseSensitive = true;
 var ShowAlsoCorrect = true;
 var PleaseEnter = 'Please enter a guess.';
@@ -1516,16 +1444,13 @@ var PartlyIncorrect = '&#x0412;&#x0456;&#x0434;&#x043F;&#x043E;&#x0432;&#x0456;&
 var CorrectList = '&#x041F;&#x0440;&#x0430;&#x0432;&#x0438;&#x043B;&#x044C;&#x043D;&#x0438;&#x0439; &#x043F;&#x0435;&#x0440;&#x0435;&#x043A;&#x043B;&#x0430;&#x0434;: ';
 var NextCorrect = '&#x041D;&#x0430;&#x0441;&#x0442;&#x0443;&#x043F;&#x043D;&#x043E;&#x044E; &#x043B;&#x0456;&#x0442;&#x0435;&#x0440;&#x043E;&#x044E; &#x043C;&#x0430;&#x0454; &#x0431;&#x0443;&#x0442;&#x0438;: ';
 var CurrBox = null;
-
 function TrackFocus(BoxID){
 	InTextBox = true;
 	CurrBox = document.getElementById(BoxID);
 }
-
 function LeaveGap(){
 	InTextBox = false;
 }
-
 function TypeChars(Chars){
 	if (CurrBox != null){
 		if (CurrBox.style.display != 'none'){
@@ -1534,7 +1459,6 @@ function TypeChars(Chars){
 		}
 	}
 }
-
 function CheckGuess(Guess, Answer, CaseSensitive, PercentCorrect, Feedback){
 	this.Guess = Guess;
 	this.Answer = Answer;
@@ -1556,7 +1480,6 @@ function CheckGuess(Guess, Answer, CaseSensitive, PercentCorrect, Feedback){
 	this.PercentMatch = 0;
 	this.DoCheck();
 }
-
 function CheckGuess_DoCheck(){
 //Check if it's an exact match
 	if (this.WorkingAnswer == this.WorkingGuess){
@@ -1573,13 +1496,10 @@ function CheckGuess_DoCheck(){
 	}
 //Stash the hint
 	this.Hint = this.Answer.charAt(i);
-	
-	this.CorrectStart = this.Guess.substring(0, i);
-	
-//If there's more to the answer, look at the rest of it
+		this.CorrectStart = this.Guess.substring(0, i);
+	//If there's more to the answer, look at the rest of it
 	if (i<this.Guess.length){
-	
-//Figure out how much of the end is correct
+	//Figure out how much of the end is correct
 		var j = this.WorkingGuess.length-1;
 		var k = this.WorkingAnswer.length-1;
 		while ((j>=i)&&((this.WorkingAnswer.charAt(k) == this.WorkingGuess.charAt(j))&&(CorrectChars < this.Answer.length))){
@@ -1599,7 +1519,6 @@ function CheckGuess_DoCheck(){
 		this.PercentMatch = Math.floor((100 * CorrectChars)/this.Guess.length);
 	}	
 }
-
 CheckGuess.prototype.DoCheck = CheckGuess_DoCheck;
 
 function CheckAnswerArray(CaseSensitive){
@@ -1613,19 +1532,14 @@ function CheckAnswerArray(CaseSensitive){
 	this.CompleteMatch = false;
 	this.MatchNum = -1;
 }
-
 function CheckAnswerArray_AddAnswer(Guess, Answer, PercentCorrect, Feedback){
 	this.Answers.push(new CheckGuess(Guess, Answer, this.CaseSensitive, PercentCorrect, Feedback));
 }
-
 CheckAnswerArray.prototype.AddAnswer = CheckAnswerArray_AddAnswer;
-
 function CheckAnswerArray_ClearAll(){
 	this.Answers.length = 0;
 }
-
 CheckAnswerArray.prototype.ClearAll = CheckAnswerArray_ClearAll;
-
 function CheckAnswerArray_GetBestMatch(){
 //First check for a 100% match
 	for (var i=0; i<this.Answers.length; i++){
@@ -1661,38 +1575,29 @@ function CheckAnswerArray_GetBestMatch(){
 		this.Feedback = '';
 	}
 }
-
 CheckAnswerArray.prototype.GetBestMatch = CheckAnswerArray_GetBestMatch;
-
 function CheckShortAnswer(QNum){
 //bail if question doesn't exist or exercise finished
 	if ((State[QNum].length < 1)||(Finished == true)){return;}
-	
-//bail if question already complete
+	//bail if question already complete
 	if (State[QNum][0] > -1){return;}
-
 //Get the guess (TrimString added to fix bug for 6.0.4.3)
 	var G = TrimString(document.getElementById('Q_' + QNum + '_Guess').value);
-	
-//If no guess, bail with message; no penalty
+	//If no guess, bail with message; no penalty
 	if (G.length < 1){
 		ShowMessage(PleaseEnter);
 		return;
 	}
-
 //Increment tries
 	State[QNum][2]++;
-	
-//Create a check object
+	//Create a check object
 	var CA = new CheckAnswerArray(CaseSensitive);
-
 	CA.ClearAll();
 	for (var ANum=0; ANum<I[QNum][3].length; ANum++){
 		CA.AddAnswer(G, I[QNum][3][ANum][0], I[QNum][3][ANum][3], I[QNum][3][ANum][1]);
 	}
 	CA.GetBestMatch();
-	
-//Store any match in the state tracking field
+	//Store any match in the state tracking field
 	if (State[QNum][5].length > 0){State[QNum][5] += ' | ';}
 	if (CA.MatchNum > -1){
 		State[QNum][5] += String.fromCharCode(65+CA.MatchNum);
@@ -1701,32 +1606,26 @@ function CheckShortAnswer(QNum){
 	else{
 		State[QNum][5] += G;
 	}
-
 //Add the percent correct value for this answer to the Q State (works for all
 //situations, wrong or right)
 	State[QNum][3] += CA.Score;
-	
-//Now branch, based on the nature of the match
+	//Now branch, based on the nature of the match
 //Is it a complete match?
 	if (CA.CompleteMatch == true){
-		
-//Is it with a wrong answer, or a right answer?
+		//Is it with a wrong answer, or a right answer?
 		if (CA.Score == 100){
 //It's right
 			CalculateShortAnsQuestionScore(QNum);
-			
-//New for 6.2.2.0
+		//New for 6.2.2.0
 			var QsDone = CheckQuestionsCompleted();
-			
-//Get correct answer list if required, assuming there are any other correct alternatives
+		//Get correct answer list if required, assuming there are any other correct alternatives
 			if (ShowAlsoCorrect == true){
 				var AlsoCorrectList = GetCorrectList(QNum, G, false);
 				if (AlsoCorrectList.length > 0){
 					CA.Feedback += '<br />' + CorrectList + '<br />' + AlsoCorrectList;
 				}
 			}	
-		
-//Get the overall score and add it to the feedback
+		//Get the overall score and add it to the feedback
 			if (ContinuousScoring == true){
 				CalculateOverallScore();
 				CA.Feedback += '<br />' + YourScoreIs + ' ' + Score + '%.' + '<br />' + QsDone;
@@ -1742,8 +1641,7 @@ function CheckShortAnswer(QNum){
 			return;
 		}
 	}
-	
-//Otherwise, it's a match to a predicted wrong/partially correct, or a partial
+	//Otherwise, it's a match to a predicted wrong/partially correct, or a partial
 //match to a right answer
 	if (CA.Feedback.length < 1){CA.Feedback = DefaultWrong;}
 //Remove any previous score unless exercise is finished (6.0.3.8+)
@@ -1751,18 +1649,15 @@ function CheckShortAnswer(QNum){
 		WriteToInstructions(strInstructions);
 	}	
 	ShowMessage(CA.Feedback);
-
 //If necessary, switch a hybrid question to m/c
 	if (State[QNum][2] >= HybridTries){
 		SwitchHybridDisplay(QNum);
 	}
 }
-
 function CalculateShortAnsQuestionScore(QNum){
 	var Tries = State[QNum][2] + State[QNum][4]; //include tries and hint penalties;
 	var PercentCorrect = State[QNum][3];
 	var HintPenalties = State[QNum][4];
-
 //Make sure it's not already complete
 	if (State[QNum][0] < 0){
 		if (HintPenalties >= 1){
@@ -1776,7 +1671,6 @@ function CalculateShortAnsQuestionScore(QNum){
 		}
 	}
 }
-
 function SwitchHybridDisplay(QNum){
 	if (document.getElementById('Q_' + QNum + '_Hybrid_MC') != null){
 		document.getElementById('Q_' + QNum + '_Hybrid_MC').style.display = '';
@@ -1785,7 +1679,6 @@ function SwitchHybridDisplay(QNum){
 		}
 	}
 }
-
 function GetCorrectArray(QNum){
 	var Result = new Array();
 	for (var ANum=0; ANum<I[QNum][3].length; ANum++){
@@ -1795,7 +1688,6 @@ function GetCorrectArray(QNum){
 	}	
 	return Result;
 }
-
 function GetCorrectList(QNum, Answer, IncludeAnswer){
 	var As = GetCorrectArray(QNum);
 	var Result = '';
@@ -1806,7 +1698,6 @@ function GetCorrectList(QNum, Answer, IncludeAnswer){
 	}
 	return Result;
 }
-
 function GetFirstCorrectAnswer(QNum){
 	var As = GetCorrectArray(QNum);
 	if (As.length > 0){
@@ -1816,7 +1707,6 @@ function GetFirstCorrectAnswer(QNum){
 		return '';
 	}
 }
-
 function ReplaceGuessBox(QNum, Ans){
 	if (document.getElementById('Q_' + QNum + '_SA') != null){
 		var El = document.getElementById('Q_' + QNum + '_SA');
@@ -1830,9 +1720,6 @@ function ReplaceGuessBox(QNum, Ans){
 		El.appendChild(A);
 	}
 }
-
-
-
 function ShowAnswers(QNum){
 //bail if question doesn't exist or exercise finished
 	if ((State[QNum].length < 1)||(Finished == true)){return;}
@@ -1840,48 +1727,34 @@ function ShowAnswers(QNum){
 //Get the answer list to display
 	var Ans = GetCorrectList(QNum, '', false);
 	Ans = CorrectList + '<br />' + Ans;
-	
-//Display feedback
+	//Display feedback
 	ShowMessage(Ans);
 	
 //Set the score for this question to 0 if no score yet 
 	if (State[QNum][0] < 1){
 		State[QNum][0] = 0;
 	}
-
 //Get the first correct answer
 	var FirstAns = GetFirstCorrectAnswer(QNum);
-	
 //Replace the textbox
 	ReplaceGuessBox(QNum, FirstAns);
-	
-//New for 6.2.2.0: Get scores and feedback
+	//New for 6.2.2.0: Get scores and feedback
 	var QsDone = CheckQuestionsCompleted();
-	
-	if (ContinuousScoring == true){
+		if (ContinuousScoring == true){
 		CalculateOverallScore();
 		WriteToInstructions(YourScoreIs + ' ' + Score + '%.' + '<br />' + QsDone);
 	}
-	
-//This may be the last, so check finished status
+	//This may be the last, so check finished status
 	CheckFinished();
 }
-
-
-
-
-
 function ShowHint(QNum){
 //bail if question doesn't exist or exercise finished
 	if ((State[QNum].length < 1)||(Finished == true)){return;}
-	
-//bail if question already complete
+	//bail if question already complete
 	if (State[QNum][0] > -1){return;}
-
 //Get the guess
 	var G = document.getElementById('Q_' + QNum + '_Guess').value;
-	
-//If no guess, give the first correct bit
+	//If no guess, give the first correct bit
 	if (G.length < 1){
 		var Ans = GetFirstCorrectAnswer(QNum);
 		var Hint = Ans.charAt(0);
@@ -1890,13 +1763,10 @@ function ShowHint(QNum){
 		State[QNum][4] += (1/Ans.length);
 		return;
 	}
-
 //Increment tries
 	State[QNum][2]++;
-	
-//Create a check object
+	//Create a check object
 	var CA = new CheckAnswerArray(CaseSensitive);
-
 	CA.ClearAll();
 	for (var ANum=0; ANum<I[QNum][3].length; ANum++){
 //Use only correct answers
@@ -1920,36 +1790,23 @@ function ShowHint(QNum){
 		}
 	}
 }
-
-
-
-
-
-
-
-
 //CODE FOR HANDLING TIMER
 //Timer code
 var Seconds = 2700;
 var Interval = null;
-
 function StartTimer(){
 	Interval = window.setInterval('DownTime()',1000);
 	document.getElementById('TimerText').style.display = 'inline';
 }
-
 function DownTime(){
 	var ss = Seconds % 60;
 	if (ss<10){
 		ss='0' + ss + '';
 	}
-
 	var mm = Math.floor(Seconds / 60);
-
 	if (document.getElementById('Timer') == null){
 		return;
 	}
-
 	document.getElementById('TimerText').innerHTML = mm + ':' + ss;
 	if (Seconds < 1){
 		window.clearInterval(Interval);
@@ -1960,13 +1817,6 @@ function DownTime(){
 }
 
 
-
-
-
-
-//-->
-
-//]]>
 
 </script>
 
@@ -2080,55 +1930,6 @@ function DownTime(){
 
 </div>
 <script>
-(function() {
-    // Функція, яка перетворює всі види апострофів (’, ‘, ʼ, `) на звичайний прямий '
-    function normalizeApostrophes(str) {
-        if (typeof str !== 'string') return str;
-        return str.replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g, "'");
-    }
-
-    // 1. Вирівнюємо апострофи у ваших правильних відповідях (масив I у JQuiz)
-    if (typeof I !== 'undefined' && Array.isArray(I)) {
-        for (var q = 0; q < I.length; q++) {
-            if (I[q] && Array.isArray(I[q][3])) {
-                for (var a = 0; a < I[q][3].length; a++) {
-                    if (I[q][3][a] && typeof I[q][3][a][0] === 'string') {
-                        I[q][3][a][0] = normalizeApostrophes(I[q][3][a][0]);
-                    }
-                }
-            }
-        }
-    }
-
-    // 2. Вирівнюємо апострофи в усіх текстових полях, коли учень друкує або перед перевіркою
-    document.addEventListener('input', function(e) {
-        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA'))
- {
-            var start = e.target.selectionStart;
-            var end = e.target.selectionEnd;
-            var normalized = normalizeApostrophes(e.target.value);
-            if (e.target.value !== normalized) {
-                e.target.value = normalized;
-                e.target.setSelectionRange(start, end);
-            }
-        }
-    });
-
-    // Додатковий захист: перехоплюємо функцію перевірки JQuiz, якщо в поле все ж потрапив фігурний апостроф
-    if (typeof CheckShortAnswer === 'function') {
-        var origCheckShortAnswer = CheckShortAnswer;
-        CheckShortAnswer = function(QNum) {
-            var box = document.getElementById('Q_' + QNum + '_Guess');
-            if (box) {
-                box.value = normalizeApostrophes(box.value);
-            }
-            return origCheckShortAnswer.apply(this, arguments);
-        };
-    }
-})();
-</script>
-
-<script>
 (function () {
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyXvd68Yv1Z7N-qOSwBILFbuOyj2Gdczt9HKjBThrUl7c0_ifXjRV0diRk06I87xsEgBw/exec';
 
@@ -2138,7 +1939,37 @@ function DownTime(){
   const answersLog = {};
   let resultsSent = false;
 
-  // Попередження при спробі оновити або закрити сторінку під час проходження тесту
+  // 1. Нормалізація всіх видів апострофів на прямий '
+  function normalizeApostrophes(str) {
+    if (typeof str !== 'string') return str;
+    return str.replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g, "'");
+  }
+
+  if (typeof I !== 'undefined' && Array.isArray(I)) {
+    for (let q = 0; q < I.length; q++) {
+      if (I[q] && Array.isArray(I[q][3])) {
+        for (let a = 0; a < I[q][3].length; a++) {
+          if (I[q][3][a] && typeof I[q][3][a][0] === 'string') {
+            I[q][3][a][0] = normalizeApostrophes(I[q][3][a][0]);
+          }
+        }
+      }
+    }
+  }
+
+  document.addEventListener('input', function (e) {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+      const start = e.target.selectionStart;
+      const end = e.target.selectionEnd;
+      const normalized = normalizeApostrophes(e.target.value);
+      if (e.target.value !== normalized) {
+        e.target.value = normalized;
+        e.target.setSelectionRange(start, end);
+      }
+    }
+  });
+
+  // 2. Попередження при закритті/оновленні сторінки
   function handleBeforeUnload(e) {
     if (!resultsSent && Object.keys(answersLog).length > 0) {
       e.preventDefault();
@@ -2148,7 +1979,7 @@ function DownTime(){
   }
   window.addEventListener('beforeunload', handleBeforeUnload);
 
-  // Захист від копіювання, вирізання, вставки та контекстного меню
+  // 3. Захист від копіювання та вставки
   document.addEventListener('copy', e => e.preventDefault());
   document.addEventListener('cut', e => e.preventDefault());
   document.addEventListener('paste', e => e.preventDefault());
@@ -2160,7 +1991,7 @@ function DownTime(){
     }
   });
 
-  // Збереження речення та відповіді учня для конкретного QNum
+  // 4. Збереження відповіді з урахуванням реального ID питання
   function saveQuestionData(qNum, usedHint) {
     const qBlock = document.getElementById('Q_' + qNum);
     if (!qBlock) return;
@@ -2169,8 +2000,19 @@ function DownTime(){
     const qText = qTextEl ? qTextEl.innerText.replace(/\s+/g, ' ').trim() : '';
 
     const inputEl = document.getElementById('Q_' + qNum + '_Guess') || qBlock.querySelector('input[type="text"], textarea');
-    const studentAnswer = inputEl && inputEl.value.trim() ? inputEl.value.trim() : '(не введено)';
+    const spanAnsEl = qBlock.querySelector('.Answer');
 
+    let currentAnswer = '';
+    if (inputEl) {
+      currentAnswer = normalizeApostrophes(inputEl.value.trim());
+    } else if (answersLog[qNum] && answersLog[qNum].answer !== '(не введено)') {
+      // Якщо поле вже замінено на <span> після перевірки, не затираємо попередній запис
+      currentAnswer = answersLog[qNum].answer;
+    } else if (spanAnsEl) {
+      currentAnswer = spanAnsEl.innerText.trim();
+    }
+
+    const studentAnswer = currentAnswer || '(не введено)';
     const prevHint = answersLog[qNum] ? answersLog[qNum].hint : false;
 
     answersLog[qNum] = {
@@ -2180,7 +2022,7 @@ function DownTime(){
     };
   }
 
-  // Збирає всі показані в тесті питання (навіть пропущені) і відправляє в Google Таблицю
+  // 5. Відправка результатів у Google Таблицю
   function sendToGoogleSheet() {
     if (resultsSent) return;
     resultsSent = true;
@@ -2192,9 +2034,7 @@ function DownTime(){
       .filter(n => !isNaN(n));
 
     qNumbers.forEach(qNum => {
-      if (!answersLog[qNum]) {
-        saveQuestionData(qNum, false);
-      }
+      saveQuestionData(qNum, false);
     });
 
     const targetList = qNumbers.length > 0
@@ -2235,19 +2075,7 @@ function DownTime(){
     }).catch(err => console.error('Помилка відправки:', err));
   }
 
-  // Перевіряє, чи поточне питання є останнім у списку (10-м із 10)
-  function isLastQuestion(qNum) {
-    const visibleQBlocks = Array.from(document.querySelectorAll('li.QuizQuestion[id^="Q_"]'));
-    if (visibleQBlocks.length > 0) {
-      const lastId = visibleQBlocks[visibleQBlocks.length - 1].id;
-      return lastId === 'Q_' + qNum;
-    }
-    const targetCount = (typeof QsToShow !== 'undefined' && QsToShow > 0) ? QsToShow : 10;
-    return Object.keys(answersLog).length >= targetCount;
-  }
-
   window.addEventListener('load', function () {
-    // Блокуємо вставку та автопереклад на всіх полях вводу
     document.querySelectorAll('input, textarea').forEach(el => {
       el.setAttribute('translate', 'no');
       el.classList.add('notranslate');
@@ -2255,41 +2083,57 @@ function DownTime(){
       el.addEventListener('drop', e => e.preventDefault());
     });
 
-    // 1. Зберігаємо введену відповідь навіть якщо учень просто перемкнув питання стрілкою (ChangeQ)
+    // Збереження при перемиканні питань стрілками (беремо реальний ID з QArray)
     if (typeof window.ChangeQ === 'function') {
       const origChangeQ = window.ChangeQ;
       window.ChangeQ = function () {
-        if (typeof CurrQNum !== 'undefined') {
-          saveQuestionData(CurrQNum, false);
+        if (typeof QArray !== 'undefined' && typeof CurrQNum !== 'undefined' && QArray[CurrQNum]) {
+          const realQNum = Number(QArray[CurrQNum].id.replace('Q_', ''));
+          if (!isNaN(realQNum)) {
+            saveQuestionData(realQNum, false);
+          }
         }
         return origChangeQ.apply(this, arguments);
       };
     }
 
-    // 2. Перехоплення перевірки відповіді (CheckShortAnswer)
+    // Перехоплення перевірки відповіді
     if (typeof window.CheckShortAnswer === 'function') {
       const origCheckShortAnswer = window.CheckShortAnswer;
-
       window.CheckShortAnswer = function (QNum) {
-        saveQuestionData(QNum, false);
-        const res = origCheckShortAnswer.apply(this, arguments);
-
-        if (isLastQuestion(QNum)) {
-          sendToGoogleSheet();
+        const box = document.getElementById('Q_' + QNum + '_Guess');
+        if (box) {
+          box.value = normalizeApostrophes(box.value);
         }
-        return res;
+        saveQuestionData(QNum, false);
+        return origCheckShortAnswer.apply(this, arguments);
       };
     }
 
-    // 3. Перехоплення кнопки "Показати відповідь" (ShowAnswer)
-    if (typeof window.ShowAnswer === 'function') {
-      const origShowAnswer = window.ShowAnswer;
-
-      window.ShowAnswer = function (QNum) {
+    // Перехоплення кнопки "Показати відповідь" (правильна назва: ShowAnswers)
+    if (typeof window.ShowAnswers === 'function') {
+      const origShowAnswers = window.ShowAnswers;
+      window.ShowAnswers = function (QNum) {
         saveQuestionData(QNum, true);
-        const res = origShowAnswer.apply(this, arguments);
+        return origShowAnswers.apply(this, arguments);
+      };
+    }
 
-        if (isLastQuestion(QNum)) {
+    // Перехоплення кнопки "Підказка" (ShowHint)
+    if (typeof window.ShowHint === 'function') {
+      const origShowHint = window.ShowHint;
+      window.ShowHint = function (QNum) {
+        saveQuestionData(QNum, true);
+        return origShowHint.apply(this, arguments);
+      };
+    }
+
+    // Відправка в Google Таблицю в момент остаточного завершення тесту (всі 10 питань або вийшов час)
+    if (typeof window.CheckFinished === 'function') {
+      const origCheckFinished = window.CheckFinished;
+      window.CheckFinished = function () {
+        const res = origCheckFinished.apply(this, arguments);
+        if (typeof Finished !== 'undefined' && Finished === true) {
           sendToGoogleSheet();
         }
         return res;
